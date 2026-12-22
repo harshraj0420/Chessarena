@@ -34,6 +34,7 @@ jobs:
             sed -i '/android:icon=/d; /android:roundIcon=/d' app/src/main/AndroidManifest.xml
           fi
           sed -i 's/if (.*handled.*equals(value))/if (value == null || !value.contains("handled"))/' app/src/main/java/com/chessarena/app/MainActivity.java
+          printf "\ndependencies {\n    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')\n}\n" >> app/build.gradle
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
