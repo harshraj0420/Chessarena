@@ -12,14 +12,15 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Unpack project & bundle Stockfish 19 + Pro Piece Sets
+      - name: Unpack v4 project & bundle Stockfish 19 + Pro Piece Sets
         run: |
-          if [ ! -f "settings.gradle" ]; then
-            ZIP_FILE=$(find . -maxdepth 2 -name "*Pro*v4*.zip" -o -name "*.zip" | head -n 1)
-            if [ -n "$ZIP_FILE" ]; then
-              unzip -o "$ZIP_FILE"
-            fi
+          ZIP_FILE=$(find . -maxdepth 2 -name "*Pro*v4*.zip" | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: ChessArena-Pro-v4.zip was not found in the repository. Upload it to the Code tab first."
+            exit 1
           fi
+          echo "Unzipping $ZIP_FILE..."
+          unzip -o "$ZIP_FILE"
 
           mkdir -p app/src/main/assets/www/engine
           curl -fsSL https://github.com/nmrugg/stockfish.js/releases/download/v19.0.2/stockfish-19-lite-single.js \
